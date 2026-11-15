@@ -453,8 +453,8 @@ export default{
       return 处理网套请求(请求);
     }
     if(路径===`/${UUID}`||路径===`/${UUID}/`){
-      return new Response("OK");
+      return new Response("Bad Request\n");
     }
-    return fetch("https://www.cctv.com");
+    return new Response("404 page not found\n");
   }
 };
