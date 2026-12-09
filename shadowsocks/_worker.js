@@ -198,13 +198,14 @@ async function 处理网套请求(请求) {
   const 网址对象 = new URL(请求.url);
   const 自定义代理地址 = 获取自定义代理IP(网址对象.pathname);
   let 代理地址 = 自定义代理地址 || PROXYIP;
-  if (!代理地址) {
-    try {
-      const 响应 = await fetch("https://api.ipapi.is");
-      const 信息 = await 响应.json();
-      代理地址 = 信息.ip;
-    } catch {}
-  }
+if (!代理地址) {
+  try {
+    const 响应 = await fetch("https://google.com");
+    const HTML = await 响应.text();
+    const 匹配 = HTML.match(/\b(?:\d{1,3}\.){3}\d{1,3}\b/);
+    if (匹配) 代理地址 = 匹配[0];
+  } catch {}
+}
   const 代理 = 解析代理IP(代理地址);
   const 网套组 = new WebSocketPair();
   const 客户端 = 网套组[0];
