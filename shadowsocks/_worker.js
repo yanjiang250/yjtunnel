@@ -500,8 +500,8 @@ export default {
       return 处理网套请求(请求);
     }
     if (路径 === `/${PASSWORD}` || 路径 === `/${PASSWORD}/`) {
-      return new Response("Bad Request\n");
+      return new Response("Bad Request");
     }
-    return new Response("404 page not found\n");
+    return new Response("404 page not found");
   }
 };
